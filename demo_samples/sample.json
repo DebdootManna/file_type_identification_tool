@@ -1,0 +1,17 @@
+{
+    "name": "File Type Identification Tool",
+    "version": "1.0.0",
+    "description": "Advanced file analysis for cybersecurity and digital forensics",
+    "features": [
+        "Magic byte detection",
+        "Entropy analysis",
+        "Security scanning",
+        "Multi-format output"
+    ],
+    "supported_formats": {
+        "documents": ["PDF", "DOC", "RTF"],
+        "images": ["PNG", "JPEG", "GIF"],
+        "archives": ["ZIP", "RAR", "7Z"],
+        "executables": ["EXE", "ELF", "Mach-O"]
+    }
+}

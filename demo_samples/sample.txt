@@ -1,0 +1,15 @@
+Hello, World!
+
+This is a sample text file created for the File Type Identification Tool demonstration.
+
+It contains multiple lines of text and should be correctly identified as a text file.
+
+Features demonstrated:
+- File type identification
+- Entropy analysis
+- Security scanning
+- Hash calculation
+- Metadata extraction
+
+The tool analyzes files using various techniques including magic byte detection,
+statistical analysis, and heuristic pattern matching.

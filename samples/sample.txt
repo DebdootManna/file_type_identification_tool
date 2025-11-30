@@ -1,0 +1,5 @@
+Hello, World!
+
+This is a sample text file created for testing the File Type Identification Tool.
+
+It contains multiple lines and should be detected as a text file.

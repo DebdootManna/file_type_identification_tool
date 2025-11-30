@@ -1,0 +1,137 @@
+# File Type Identification Tool Configuration
+
+# General settings
+general:
+  # Default number of bytes to read for signature detection
+  signature_bytes: 32
+  # Maximum file size to analyze (in MB, 0 = unlimited)
+  max_file_size: 1024
+  # Verbose output
+  verbose: false
+  # Enable debug mode
+  debug: false
+
+# Analysis settings
+analysis:
+  # Enable entropy calculation
+  calculate_entropy: true
+  # Enable string extraction
+  extract_strings: true
+  # Minimum string length for extraction
+  min_string_length: 4
+  # Maximum strings to extract
+  max_strings: 100
+  # Enable hash calculation
+  calculate_hashes: true
+  # Hash algorithms to use
+  hash_algorithms:
+    - md5
+    - sha1
+    - sha256
+
+# Signature database settings
+signatures:
+  # Path to signature database
+  database_path: "data/signatures.json"
+  # Enable custom signatures
+  enable_custom: true
+  # Custom signatures path
+  custom_path: "data/custom_signatures.json"
+
+# Deep analysis settings
+deep_analysis:
+  # Enable deep structural parsing
+  enabled: false
+  # Maximum recursion depth for nested formats
+  max_recursion: 5
+  # Extract embedded files from containers
+  extract_embedded: false
+
+# Security analysis settings
+security:
+  # Enable obfuscation detection
+  detect_obfuscation: false
+  # Enable packer detection
+  detect_packers: false
+  # Enable entropy anomaly detection
+  entropy_threshold: 7.5
+  # Suspicious string patterns
+  suspicious_patterns:
+    - "eval("
+    - "exec("
+    - "system("
+    - "shell_exec"
+    - "base64_decode"
+
+# Machine Learning settings
+ml:
+  # Enable ML classification
+  enabled: false
+  # ML model path
+  model_path: "data/ml_models/classifier.pkl"
+  # Confidence threshold
+  confidence_threshold: 0.7
+
+# YARA integration
+yara:
+  # Enable YARA scanning
+  enabled: false
+  # YARA rules directory
+  rules_path: "data/yara_rules/"
+  # Timeout for YARA scans (seconds)
+  timeout: 30
+
+# Output settings
+output:
+  # Default output format (text, json, xml)
+  format: "text"
+  # Color output
+  use_colors: true
+  # Show confidence scores
+  show_confidence: true
+  # Include raw data in output
+  include_raw_data: false
+  # Save results to file
+  save_to_file: false
+  # Output file path
+  output_file: "results.json"
+
+# Performance settings
+performance:
+  # Enable multiprocessing
+  multiprocessing: false
+  # Number of worker processes (0 = auto)
+  workers: 0
+  # Chunk size for batch processing
+  chunk_size: 1024
+
+# Logging settings
+logging:
+  # Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+  level: "INFO"
+  # Log file path
+  file: "logs/file_analyzer.log"
+  # Enable file logging
+  to_file: false
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Plugin settings
+plugins:
+  # Plugin directory
+  directory: "plugins/"
+  # Enable plugins
+  enabled: false
+  # Auto-load plugins
+  auto_load: true
+
+# API settings (for future web interface)
+api:
+  # Enable API server
+  enabled: false
+  # Host
+  host: "127.0.0.1"
+  # Port
+  port: 5000
+  # Enable CORS
+  cors: false

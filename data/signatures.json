@@ -1,0 +1,518 @@
+{
+  "format_version": "1.0",
+  "description": "File type signatures database for digital forensics and cybersecurity analysis",
+  "last_updated": "2024-01-01",
+  "signatures": {
+    "executables": {
+      "pe": {
+        "name": "Portable Executable",
+        "extensions": [".exe", ".dll", ".sys", ".scr", ".com"],
+        "signatures": [
+          {
+            "pattern": "4D5A",
+            "offset": 0,
+            "description": "DOS MZ header"
+          }
+        ],
+        "secondary_checks": [
+          {
+            "pattern": "50450000",
+            "offset_reference": "pe_header",
+            "description": "PE signature"
+          }
+        ]
+      },
+      "elf": {
+        "name": "Executable and Linkable Format",
+        "extensions": [".elf", ".so", ".ko"],
+        "signatures": [
+          {
+            "pattern": "7F454C46",
+            "offset": 0,
+            "description": "ELF magic number"
+          }
+        ]
+      },
+      "mach_o": {
+        "name": "Mach-O",
+        "extensions": [".dylib", ".bundle"],
+        "signatures": [
+          {
+            "pattern": "FEEDFACE",
+            "offset": 0,
+            "description": "32-bit Mach-O"
+          },
+          {
+            "pattern": "FEEDFACF",
+            "offset": 0,
+            "description": "64-bit Mach-O"
+          },
+          {
+            "pattern": "CAFEBABE",
+            "offset": 0,
+            "description": "Universal Binary"
+          }
+        ]
+      }
+    },
+    "archives": {
+      "zip": {
+        "name": "ZIP Archive",
+        "extensions": [".zip", ".jar", ".war", ".apk", ".docx", ".xlsx", ".pptx"],
+        "signatures": [
+          {
+            "pattern": "504B0304",
+            "offset": 0,
+            "description": "ZIP local file header"
+          },
+          {
+            "pattern": "504B0506",
+            "offset": 0,
+            "description": "ZIP empty archive"
+          },
+          {
+            "pattern": "504B0708",
+            "offset": 0,
+            "description": "ZIP spanned archive"
+          }
+        ]
+      },
+      "rar": {
+        "name": "RAR Archive",
+        "extensions": [".rar"],
+        "signatures": [
+          {
+            "pattern": "526172211A0700",
+            "offset": 0,
+            "description": "RAR v1.5+"
+          },
+          {
+            "pattern": "526172211A070100",
+            "offset": 0,
+            "description": "RAR v5+"
+          }
+        ]
+      },
+      "7z": {
+        "name": "7-Zip Archive",
+        "extensions": [".7z"],
+        "signatures": [
+          {
+            "pattern": "377ABCAF271C",
+            "offset": 0,
+            "description": "7-Zip archive"
+          }
+        ]
+      },
+      "tar": {
+        "name": "Tape Archive",
+        "extensions": [".tar"],
+        "signatures": [
+          {
+            "pattern": "7573746172",
+            "offset": 257,
+            "description": "POSIX tar"
+          }
+        ]
+      },
+      "gzip": {
+        "name": "Gzip Compressed",
+        "extensions": [".gz", ".tgz"],
+        "signatures": [
+          {
+            "pattern": "1F8B",
+            "offset": 0,
+            "description": "Gzip compressed data"
+          }
+        ]
+      }
+    },
+    "images": {
+      "jpeg": {
+        "name": "JPEG Image",
+        "extensions": [".jpg", ".jpeg", ".jpe"],
+        "signatures": [
+          {
+            "pattern": "FFD8FF",
+            "offset": 0,
+            "description": "JPEG image"
+          }
+        ]
+      },
+      "png": {
+        "name": "PNG Image",
+        "extensions": [".png"],
+        "signatures": [
+          {
+            "pattern": "89504E470D0A1A0A",
+            "offset": 0,
+            "description": "PNG image"
+          }
+        ]
+      },
+      "gif": {
+        "name": "GIF Image",
+        "extensions": [".gif"],
+        "signatures": [
+          {
+            "pattern": "474946383761",
+            "offset": 0,
+            "description": "GIF87a"
+          },
+          {
+            "pattern": "474946383961",
+            "offset": 0,
+            "description": "GIF89a"
+          }
+        ]
+      },
+      "bmp": {
+        "name": "Bitmap Image",
+        "extensions": [".bmp", ".dib"],
+        "signatures": [
+          {
+            "pattern": "424D",
+            "offset": 0,
+            "description": "Windows Bitmap"
+          }
+        ]
+      },
+      "tiff": {
+        "name": "TIFF Image",
+        "extensions": [".tif", ".tiff"],
+        "signatures": [
+          {
+            "pattern": "49492A00",
+            "offset": 0,
+            "description": "TIFF Little Endian"
+          },
+          {
+            "pattern": "4D4D002A",
+            "offset": 0,
+            "description": "TIFF Big Endian"
+          }
+        ]
+      }
+    },
+    "documents": {
+      "pdf": {
+        "name": "PDF Document",
+        "extensions": [".pdf"],
+        "signatures": [
+          {
+            "pattern": "255044462D",
+            "offset": 0,
+            "description": "PDF document"
+          }
+        ]
+      },
+      "rtf": {
+        "name": "Rich Text Format",
+        "extensions": [".rtf"],
+        "signatures": [
+          {
+            "pattern": "7B5C727466",
+            "offset": 0,
+            "description": "RTF document"
+          }
+        ]
+      },
+      "ole": {
+        "name": "OLE Compound Document",
+        "extensions": [".doc", ".xls", ".ppt", ".msi"],
+        "signatures": [
+          {
+            "pattern": "D0CF11E0A1B11AE1",
+            "offset": 0,
+            "description": "OLE Compound Document"
+          }
+        ]
+      }
+    },
+    "multimedia": {
+      "mp3": {
+        "name": "MP3 Audio",
+        "extensions": [".mp3"],
+        "signatures": [
+          {
+            "pattern": "494433",
+            "offset": 0,
+            "description": "MP3 with ID3v2"
+          },
+          {
+            "pattern": "FFFB",
+            "offset": 0,
+            "description": "MP3 without ID3"
+          }
+        ]
+      },
+      "wav": {
+        "name": "WAV Audio",
+        "extensions": [".wav"],
+        "signatures": [
+          {
+            "pattern": "52494646",
+            "offset": 0,
+            "description": "RIFF header"
+          }
+        ],
+        "secondary_checks": [
+          {
+            "pattern": "57415645",
+            "offset": 8,
+            "description": "WAVE format"
+          }
+        ]
+      },
+      "avi": {
+        "name": "AVI Video",
+        "extensions": [".avi"],
+        "signatures": [
+          {
+            "pattern": "52494646",
+            "offset": 0,
+            "description": "RIFF header"
+          }
+        ],
+        "secondary_checks": [
+          {
+            "pattern": "41564920",
+            "offset": 8,
+            "description": "AVI format"
+          }
+        ]
+      },
+      "mp4": {
+        "name": "MP4 Video",
+        "extensions": [".mp4", ".m4a", ".m4v"],
+        "signatures": [
+          {
+            "pattern": "66747970",
+            "offset": 4,
+            "description": "ISO Base Media File Format"
+          }
+        ]
+      }
+    },
+    "data": {
+      "xml": {
+        "name": "XML Document",
+        "extensions": [".xml", ".xsl", ".xsd"],
+        "signatures": [
+          {
+            "pattern": "3C3F786D6C",
+            "offset": 0,
+            "description": "XML declaration"
+          },
+          {
+            "pattern": "3C",
+            "offset": 0,
+            "description": "XML tag start"
+          }
+        ]
+      },
+      "json": {
+        "name": "JSON Document",
+        "extensions": [".json"],
+        "heuristic_patterns": [
+          "^\\s*[\\{\\[]",
+          "\"\\w+\"\\s*:",
+          "\\}\\s*$",
+          "\\]\\s*$"
+        ]
+      },
+      "csv": {
+        "name": "CSV Document",
+        "extensions": [".csv"],
+        "heuristic_patterns": [
+          "^[^,]+,[^,]+",
+          "\"[^\"]*\",\"[^\"]*\"",
+          "\\w+,\\w+,\\w+"
+        ]
+      },
+      "sqlite": {
+        "name": "SQLite Database",
+        "extensions": [".sqlite", ".sqlite3", ".db"],
+        "signatures": [
+          {
+            "pattern": "53514C697465206D61726D",
+            "offset": 0,
+            "description": "SQLite database"
+          }
+        ]
+      }
+    },
+    "scripts": {
+      "python": {
+        "name": "Python Script",
+        "extensions": [".py", ".pyw", ".pyc"],
+        "heuristic_patterns": [
+          "#!/usr/bin/env python",
+          "#!/usr/bin/python",
+          "import\\s+\\w+",
+          "from\\s+\\w+\\s+import",
+          "def\\s+\\w+\\s*\\(",
+          "class\\s+\\w+\\s*\\("
+        ]
+      },
+      "bash": {
+        "name": "Bash Script",
+        "extensions": [".sh", ".bash"],
+        "heuristic_patterns": [
+          "#!/bin/bash",
+          "#!/bin/sh",
+          "\\$\\{[^}]+\\}",
+          "\\$[A-Za-z_][A-Za-z0-9_]*",
+          "if\\s+\\[",
+          "then\\s*$"
+        ]
+      },
+      "powershell": {
+        "name": "PowerShell Script",
+        "extensions": [".ps1", ".psm1", ".psd1"],
+        "heuristic_patterns": [
+          "\\$[A-Za-z_][A-Za-z0-9_]*",
+          "Get-\\w+",
+          "Set-\\w+",
+          "New-\\w+",
+          "Write-Host",
+          "param\\s*\\("
+        ]
+      },
+      "javascript": {
+        "name": "JavaScript",
+        "extensions": [".js", ".mjs"],
+        "heuristic_patterns": [
+          "function\\s+\\w+\\s*\\(",
+          "var\\s+\\w+",
+          "let\\s+\\w+",
+          "const\\s+\\w+",
+          "document\\.",
+          "window\\.",
+          "console\\."
+        ]
+      }
+    },
+    "malware_indicators": {
+      "pe_packed": {
+        "name": "Packed PE File",
+        "signatures": [
+          {
+            "pattern": "55505830",
+            "offset": 0,
+            "description": "UPX packed executable"
+          }
+        ]
+      },
+      "suspicious_patterns": {
+        "name": "Suspicious Content",
+        "patterns": [
+          {
+            "pattern": "eval\\(",
+            "description": "Dynamic code execution"
+          },
+          {
+            "pattern": "exec\\(",
+            "description": "Code execution function"
+          },
+          {
+            "pattern": "base64_decode",
+            "description": "Base64 decoding"
+          },
+          {
+            "pattern": "shell_exec",
+            "description": "Shell execution"
+          }
+        ]
+      }
+    },
+    "encryption": {
+      "pgp": {
+        "name": "PGP/GPG Encrypted",
+        "extensions": [".pgp", ".gpg", ".asc"],
+        "signatures": [
+          {
+            "pattern": "2D2D2D2D2D424547494E20504750204D455353414745",
+            "offset": 0,
+            "description": "PGP message header"
+          }
+        ]
+      },
+      "pkcs7": {
+        "name": "PKCS#7 Certificate",
+        "extensions": [".p7b", ".p7c"],
+        "signatures": [
+          {
+            "pattern": "3082",
+            "offset": 0,
+            "description": "PKCS#7 certificate"
+          }
+        ]
+      }
+    },
+    "system": {
+      "registry": {
+        "name": "Windows Registry Hive",
+        "extensions": [".reg"],
+        "signatures": [
+          {
+            "pattern": "72656766",
+            "offset": 0,
+            "description": "Windows Registry file"
+          }
+        ]
+      },
+      "prefetch": {
+        "name": "Windows Prefetch",
+        "extensions": [".pf"],
+        "signatures": [
+          {
+            "pattern": "4D414D04",
+            "offset": 0,
+            "description": "Windows Prefetch file"
+          }
+        ]
+      },
+      "lnk": {
+        "name": "Windows Shortcut",
+        "extensions": [".lnk"],
+        "signatures": [
+          {
+            "pattern": "4C00000001140200",
+            "offset": 0,
+            "description": "Windows LNK file"
+          }
+        ]
+      }
+    },
+    "memory_dumps": {
+      "vmem": {
+        "name": "Virtual Memory Dump",
+        "extensions": [".vmem", ".raw", ".dd"],
+        "heuristic_patterns": [
+          "Kernel memory patterns",
+          "Process structure signatures"
+        ]
+      },
+      "crash_dump": {
+        "name": "Windows Crash Dump",
+        "extensions": [".dmp"],
+        "signatures": [
+          {
+            "pattern": "504147454455",
+            "offset": 0,
+            "description": "Windows crash dump"
+          }
+        ]
+      }
+    }
+  },
+  "confidence_weights": {
+    "exact_signature_match": 0.9,
+    "partial_signature_match": 0.7,
+    "extension_match": 0.3,
+    "heuristic_match": 0.6,
+    "entropy_analysis": 0.4,
+    "string_analysis": 0.5
+  }
+}
