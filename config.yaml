@@ -68,7 +68,7 @@ ml:
   # Enable ML classification
   enabled: false
   # ML model path
-  model_path: "data/ml_models/classifier.pkl"
+  model_path: "data/ml_model.pkl"
   # Confidence threshold
   confidence_threshold: 0.7
 

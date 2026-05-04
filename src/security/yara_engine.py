@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from .base import (
+    AnalysisLevel,
     SecurityAnalyzer,
     SecurityIndicator,
     SecurityResult,
@@ -95,13 +96,13 @@ class YaraEngine(SecurityAnalyzer):
         else:
             self.load_rules()
 
-    def can_analyze(self, file_data: bytes, file_type: str = None) -> bool:
+    def can_analyze(self, file_data: bytes, file_path: str = None) -> bool:
         """
         Check if analyzer can process the file.
 
         Args:
             file_data: Raw file data
-            file_type: Optional detected file type
+            file_path: Optional file path
 
         Returns:
             True if YARA is available and rules are loaded
@@ -109,14 +110,19 @@ class YaraEngine(SecurityAnalyzer):
         return self.enabled and self.compiled_rules is not None
 
     def analyze(
-        self, file_data: bytes, file_type: str = None, **kwargs
+        self,
+        file_data: bytes,
+        file_path: str = None,
+        analysis_level: AnalysisLevel = AnalysisLevel.STANDARD,
+        **kwargs,
     ) -> SecurityResult:
         """
         Scan file with YARA rules.
 
         Args:
             file_data: Raw file data
-            file_type: Optional detected file type
+            file_path: Optional file path
+            analysis_level: Analysis level
             **kwargs: Additional analysis parameters
 
         Returns:
@@ -124,7 +130,7 @@ class YaraEngine(SecurityAnalyzer):
         """
         result = SecurityResult(self.name)
 
-        if not self.can_analyze(file_data, file_type):
+        if not self.can_analyze(file_data, file_path):
             result.add_error("YARA engine not available or no rules loaded")
             return result
 

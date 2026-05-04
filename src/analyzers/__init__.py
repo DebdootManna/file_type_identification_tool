@@ -9,6 +9,7 @@ pattern matching, and specialized format analysis.
 from .base import AnalysisLevel, AnalysisResult, BaseAnalyzer, ConfidenceLevel
 from .entropy import EntropyAnalyzer
 from .magic_bytes import MagicBytesAnalyzer
+from .ml_analyzer import MLAnalyzer
 
 __all__ = [
     "AnalysisLevel",
@@ -17,4 +18,5 @@ __all__ = [
     "ConfidenceLevel",
     "EntropyAnalyzer",
     "MagicBytesAnalyzer",
+    "MLAnalyzer",
 ]

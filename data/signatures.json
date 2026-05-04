@@ -53,6 +53,17 @@
             "description": "Universal Binary"
           }
         ]
+      },
+      "java_class": {
+        "name": "Java Class File",
+        "extensions": [".class"],
+        "signatures": [
+          {
+            "pattern": "CAFEBABE",
+            "offset": 0,
+            "description": "Java class file"
+          }
+        ]
       }
     },
     "archives": {

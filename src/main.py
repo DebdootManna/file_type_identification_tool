@@ -12,13 +12,10 @@ import time
 from pathlib import Path
 from typing import List, Union
 
-# Add src to path for imports
-sys.path.insert(0, str(Path(__file__).parent))
-
-from analyzers.base import AnalysisLevel
-from core.analyzer import AnalysisEngine
-from core.config import get_config, reload_config
-from output.formatter import OutputFormatter
+from src.analyzers.base import AnalysisLevel
+from src.core.analyzer import AnalysisEngine
+from src.core.config import get_config, reload_config
+from src.output.formatter import OutputFormatter
 
 
 def setup_logging(debug: bool = False, verbose: bool = False) -> None:

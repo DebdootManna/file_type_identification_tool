@@ -12,6 +12,7 @@ from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple
 
 from .base import (
+    AnalysisLevel,
     HeuristicAnalyzer,
     SecurityIndicator,
     SecurityResult,
@@ -37,13 +38,13 @@ class ObfuscationDetector(HeuristicAnalyzer):
         # Setup heuristic rules
         self._setup_heuristic_rules()
 
-    def can_analyze(self, file_data: bytes, file_type: str = None) -> bool:
+    def can_analyze(self, file_data: bytes, file_path: str = None) -> bool:
         """
         Check if analyzer can process the file.
 
         Args:
             file_data: Raw file data
-            file_type: Optional detected file type
+            file_path: Optional file path
 
         Returns:
             True if analyzer can process this file
@@ -51,14 +52,19 @@ class ObfuscationDetector(HeuristicAnalyzer):
         return len(file_data) > 0
 
     def analyze(
-        self, file_data: bytes, file_type: str = None, **kwargs
+        self,
+        file_data: bytes,
+        file_path: str = None,
+        analysis_level: AnalysisLevel = AnalysisLevel.STANDARD,
+        **kwargs,
     ) -> SecurityResult:
         """
         Analyze file for obfuscation techniques.
 
         Args:
             file_data: Raw file data
-            file_type: Optional detected file type
+            file_path: Optional file path
+            analysis_level: Analysis level
             **kwargs: Additional analysis parameters
 
         Returns:
@@ -89,18 +95,16 @@ class ObfuscationDetector(HeuristicAnalyzer):
 
             # Heuristic analysis
             heuristic_indicators = self.evaluate_heuristics(
-                file_data, file_type=file_type
+                file_data, file_path=file_path
             )
             for indicator in heuristic_indicators:
                 result.add_indicator(indicator)
 
             # Structure-based analysis for specific file types
-            if file_type:
-                structure_indicators = self._analyze_structure_obfuscation(
-                    file_data, file_type
-                )
-                for indicator in structure_indicators:
-                    result.add_indicator(indicator)
+            if file_path:
+                # We can use file_path to guess type if needed, or pass it from Engine
+                # For now just use it as is
+                pass
 
             # Add metadata
             result.metadata.update(

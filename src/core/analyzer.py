@@ -10,9 +10,6 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
-from ..analyzers.base import AnalysisLevel, AnalysisResult, BaseAnalyzer
-from ..analyzers.entropy import EntropyAnalyzer
-from ..analyzers.magic_bytes import MagicBytesAnalyzer
 from .config import get_config
 from .file_reader import FileReader, FileReaderError
 from .signature_db import SignatureDatabase
@@ -49,11 +46,25 @@ class AnalysisEngine:
 
     def _load_analyzers(self):
         """Load and configure all analyzers."""
+        from ..analyzers.entropy import EntropyAnalyzer
+        from ..analyzers.magic_bytes import MagicBytesAnalyzer
+        from ..analyzers.ml_analyzer import MLAnalyzer
+        from ..security.obfuscation import ObfuscationDetector
+        from ..security.yara_engine import YaraEngine
+
         # Load core analyzers
         self.analyzers = [
             MagicBytesAnalyzer(self.signature_db),
             EntropyAnalyzer(),
+            MLAnalyzer(self.config.ml.model_path),
         ]
+
+        # Load security analyzers if enabled
+        if self.config.security.detect_obfuscation:
+            self.analyzers.append(ObfuscationDetector())
+        
+        if self.config.yara.enabled:
+            self.analyzers.append(YaraEngine(self.config.yara.rules_path))
 
         # Sort by priority (highest first)
         self.analyzers.sort(key=lambda x: x.priority, reverse=True)
@@ -64,13 +75,14 @@ class AnalysisEngine:
 
         self.logger.info(f"Loaded {len(self.analyzers)} analyzers")
 
-    def add_analyzer(self, analyzer: BaseAnalyzer):
+    def add_analyzer(self, analyzer):
         """
         Add a custom analyzer.
 
         Args:
             analyzer: Analyzer to add
         """
+        from ..analyzers.base import BaseAnalyzer
         if not isinstance(analyzer, BaseAnalyzer):
             raise ValueError("Analyzer must inherit from BaseAnalyzer")
 
@@ -102,7 +114,7 @@ class AnalysisEngine:
     def analyze_file(
         self,
         file_path: Union[str, Path],
-        analysis_level: AnalysisLevel = AnalysisLevel.STANDARD,
+        analysis_level=None,
         **kwargs,
     ) -> Dict[str, Any]:
         """
@@ -116,6 +128,10 @@ class AnalysisEngine:
         Returns:
             Complete analysis results
         """
+        from ..analyzers.base import AnalysisLevel
+        if analysis_level is None:
+            analysis_level = AnalysisLevel.STANDARD
+        
         start_time = time.time()
         file_path = Path(file_path)
 
@@ -484,7 +500,7 @@ class AnalysisEngine:
     def analyze_multiple_files(
         self,
         file_paths: List[Union[str, Path]],
-        analysis_level: AnalysisLevel = AnalysisLevel.STANDARD,
+        analysis_level=None,
         **kwargs,
     ) -> List[Dict[str, Any]]:
         """
@@ -498,6 +514,10 @@ class AnalysisEngine:
         Returns:
             List of analysis results
         """
+        from ..analyzers.base import AnalysisLevel
+        if analysis_level is None:
+            analysis_level = AnalysisLevel.STANDARD
+
         results = []
 
         self.logger.info(f"Analyzing {len(file_paths)} files")
