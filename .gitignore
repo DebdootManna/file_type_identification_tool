@@ -38,3 +38,8 @@ wheels/
 data/user_signatures.json
 results/
 logs/
+backend.log
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
