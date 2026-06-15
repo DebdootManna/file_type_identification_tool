@@ -290,6 +290,8 @@ class AnalysisEngine:
             "mime_type": None,
             "confidence": 0.0,
             "category": None,
+            "overall_threat_level": 0,
+            "risk_score": 0.0,
             "indicators": [],
             "all_detections": [],
             "consensus": {},
@@ -304,8 +306,18 @@ class AnalysisEngine:
         all_metadata = {}
         all_warnings = []
         all_errors = []
+        
+        max_threat_level = 0
+        total_risk_score = 0.0
+        security_analyzer_count = 0
 
         for analyzer_name, result in analyzer_results.items():
+            # Check for security metrics
+            if "overall_threat_level" in result:
+                max_threat_level = max(max_threat_level, result["overall_threat_level"])
+                total_risk_score += result.get("risk_score", 0.0)
+                security_analyzer_count += 1
+
             if result.get("file_type"):
                 detections.append(
                     {
@@ -333,6 +345,10 @@ class AnalysisEngine:
         combined["metadata"] = all_metadata
         combined["warnings"] = list(set(all_warnings))  # Remove duplicates
         combined["errors"] = list(set(all_errors))
+        
+        combined["overall_threat_level"] = max_threat_level
+        if security_analyzer_count > 0:
+            combined["risk_score"] = total_risk_score / security_analyzer_count
 
         # Determine consensus
         if detections:
